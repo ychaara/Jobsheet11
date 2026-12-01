@@ -1,5 +1,9 @@
-public class Kafe08{
-    public static void Menu() {
+public class Kafe08 {
+    public static void Menu(String namaPelanggan, boolean isMember) {
+        System.out.println("Selamat datang, " + namaPelanggan + "!");
+        if (isMember) {
+            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pemebelian!");
+        }
         System.out.println("=====MENU RESTO KAFE=====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
         System.out.println("2. Cappuccino - Rp 20,000");
@@ -11,6 +15,6 @@ public class Kafe08{
         System.out.println("Silahkan pilih menu yang Anda inginkan.");
     }
     public static void main(String[] args) {
-        Menu();
+        Menu("Andi",true);
     }
 }
