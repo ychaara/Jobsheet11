@@ -26,6 +26,28 @@ public class Kafe08 {
         return hargaTotal;
     }
 
+    public static int pesanMenu(Scanner input) {
+        int totalBayar = 0;
+        String lanjut;
+
+        do {
+            System.out.print("\nMasukkan nomor menu: ");
+            int pilihMenu = input.nextInt();
+            if (pilihMenu < 1 || pilihMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+            } else {
+                System.out.print("Masukkan jumlah item: ");
+                int banyakItem = input.nextInt();
+                int subtotal = hitungTotalHarga08(pilihMenu, banyakItem);
+                totalBayar += subtotal;
+                System.out.println("Subtotal: Rp " + subtotal);
+            }
+            System.out.print("Apakah ingin memesan menu lain? (y/n): ");
+            lanjut = input.next();
+        } while (lanjut.equalsIgnoreCase("y"));
+        return totalBayar;
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         System.out.print("Masukkan nama pelanggan: ");
@@ -35,14 +57,11 @@ public class Kafe08 {
         boolean isMember = status.equalsIgnoreCase("y");
         System.out.print("Masukkan jam kunjungan (0-23): ");
         int jamKunjung = input.nextInt();
-        
+
         Menu(namaPelanggan, isMember, jamKunjung);
-        System.out.print("\n Masukkan nomor menu yang ingin Anda pesan: ");
-        int pilihMenu = input.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = input.nextInt();
-        int totalBayar = hitungTotalHarga08(pilihMenu, banyakItem);
-        System.out.println("Total harga: Rp " + totalBayar);
+        int totalBayar = pesanMenu(input);
+
+        System.out.println("Total bayar: Rp " + totalBayar);
 
         input.close();
     }
