@@ -8,9 +8,13 @@ public class HitungBalok08 {
         int volume = tinggi * a * b;
         return volume;
     }
+    static int hitungLuasPermukaan(int pnjg, int lbr, int tng) {
+        int luasPermukaan = 2 * (pnjg * lbr + pnjg * tng + lbr * tng);
+        return luasPermukaan;
+    }
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        int p, l, t, L, Vol;
+        int p, l, t, L, Vol, Lp;
 
         System.out.print("Masukkan panjang: ");
         p = input.nextInt();
@@ -23,9 +27,11 @@ public class HitungBalok08 {
 
         L = hitungLuas(p, l);
         Vol = hitungVolume(t, p, l);
+        Lp = hitungLuasPermukaan(p, l, t);
 
-        System.out.println("Luas permukaan: " + L);
+        System.out.println("Luas: " + L);
         System.out.println("Volume: " + Vol);
+        System.out.println("Luas Permukaan: " + Lp);
 
         input.close();
     }
